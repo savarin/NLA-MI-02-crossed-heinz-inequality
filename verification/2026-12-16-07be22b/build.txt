@@ -1,9 +1,0 @@
-✔ [298/760] Built Proof.Defs (126ms)
-✔ [1763/1775] Built Proof.ExampleLemma (2.5s)
-⚠ [1765/1775] Built Challenge (2.4s)
-warning: lean/Challenge.lean:27:8: declaration uses `sorry`
-✔ [1768/1775] Built Proof.Main (528ms)
-✔ [1770/1775] Built Proof (509ms)
-✔ [1773/1775] Built Solution (539ms)
-Build completed successfully (1775 jobs).
-slot.py: exit, exit 0, peak 1.7 GiB, cleanup complete

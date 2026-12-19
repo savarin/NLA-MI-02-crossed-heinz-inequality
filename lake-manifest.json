@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "math",
+ "name": "\u00abnla-mi-02\u00bb",
  "lakeDir": ".lake",
  "fixedToolchain": true
 }

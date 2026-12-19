@@ -7,4 +7,5 @@ check fails. The paper cites a numerical check only as evidence, by its path. Gi
 every extra file in `scripts/` (such as a build helper CI needs), one line below: its name and what it
 does.
 
-Placeholder: the example result needs none.
+None for this result: the paper cites no numerical evidence. An AI review of the proof also tested its
+intermediate matrix statements numerically; those scripts are kept with that review in `reviews/`.

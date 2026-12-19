@@ -1,9 +1,0 @@
-slot.py: exit, exit 0, peak 1.0 GiB, cleanup complete
-✔ [1373/1775] Built Proof.Defs (161ms)
-✔ [1763/1775] Built Proof.ExampleLemma (611ms)
-⚠ [1765/1775] Built Challenge (604ms)
-warning: lean/Challenge.lean:27:8: declaration uses `sorry`
-✔ [1768/1775] Built Proof.Main (547ms)
-✔ [1770/1775] Built Proof (544ms)
-✔ [1773/1775] Built Solution (549ms)
-Build completed successfully (1775 jobs).
