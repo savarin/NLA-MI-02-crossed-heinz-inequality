@@ -1,23 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# Complete formalization of the norm inequality; the paper's majorizations and semidefinite extension are paper only.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "A crossed power inequality for all unitarily invariant norms"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let A and B be positive definite complex n × n matrices, n ≥ 1, and let 0 ≤ t ≤ 1, with
+    powers taken through the eigenvalues. Then |||A^t B^(1−t) + B^t A^(1−t)||| ≤ |||A + B||| for
+    every unitarily invariant norm |||·|||, that is, every norm on matrices that left and right
+    unitary factors leave unchanged. For numbers this is the weighted mean inequality: A = 4,
+    B = 1 and t = 1/2 give 4 ≤ 5. Bourin asked the question; it was known for 1/4 ≤ t ≤ 3/4,
+    for the operator and Frobenius norms in every order, and for 2 × 2 matrices.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,42 +18,85 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.FA", "math.SP"]
+  msc2020: ["15A42", "15A60", "47A63"]
 
+# Sources follow the paper's Context paragraph. The proof is our own and adapts no source's arguments.
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  # Write this list from the paper's Context paragraph: Palomar's review checks it against the paper.
-  # If the paper uses a source's arguments, that source "adapts", the paper "formalizes", and
-  # there is no original-proof entry.
-  - title: "Placeholder: the paper's title"
+  - title: "A crossed power inequality for all unitarily invariant norms"
     authors:
       - "Ezzeri Esa"
     type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
+    id: "https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality"
     location: "paper/paper.pdf and the Lean proof in this repository"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
-    type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+      The paper proves Theorem 1: two weak majorizations through a power mean, the norm
+      inequality for every unitarily invariant norm, and its extension to positive semidefinite
+      inputs for 0 < t < 1. The Lean formalizes the norm inequality for positive definite inputs.
+      GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and
+      Claude Opus 5.5 formalize it in Lean. The author directs the research, verification and
+      exposition. The proof has not been examined in depth by human experts; the novelty of its
+      ideas has not been established.
+  - title: "Matrix subadditivity inequalities and block-matrices"
+    authors: ["Jean-Christophe Bourin"]
+    type: "article"
+    id: "doi:10.1142/S0129167X09005509"
+    location: "The crossed-Heinz question"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+    note: "Source of the question the Lean answers."
+  - title: "MI-02: Bourin's crossed-Heinz inequality"
+    authors: ["Alex Townsend (catalog maintainer)"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/matrix-inequalities-and-norms/MI-02"
+    location: "Problem statement and earlier results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Supplies the question in the form the Lean states: positive definite inputs, t in [0, 1], every order."
+  - title: "On a question of Bourin"
+    authors: ["Fuad Kittaneh", "Éric Ricard"]
+    type: "article"
+    id: "doi:10.1016/j.laa.2025.02.004"
+    location: "The interval 1/4 <= t <= 3/4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier result for 1/4 <= t <= 3/4, cited in the paper's Context; not used in the proof."
+  - title: "Bourin-type inequalities for τ-measurable operators in fully symmetric spaces"
+    authors: ["T. Zhang"]
+    type: "manuscript"
+    id: "arXiv:2602.00358"
+    location: "Theorem 1.3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier bound with a constant larger than one on the outer intervals, cited in the paper's Context; not used."
+  - title: "Crossed-Heinz inequalities"
+    authors: ["Mohammad Sababheh", "Jean-Christophe Bourin"]
+    type: "manuscript"
+    id: "arXiv:2610.04567"
+    location: "Theorem 3.6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier result for 2 x 2 matrices, cited in the paper's Context; not used in the proof."
+  - title: "Bourin's crossed-Heinz inequality in the operator and Frobenius norms"
+    authors: ["Yulong Tian", "Jinli Xu"]
+    type: "manuscript"
+    id: "arXiv:2611.22363"
+    location: "Theorems 1.1 and 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier result for the operator and Frobenius norms in every order, cited in the paper's Context; not used."
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    Complete for the norm inequality: for every n >= 1, positive definite complex n x n
+    matrices A and B, t in [0, 1] and every unitarily invariant norm N,
+    N(A^t B^(1-t) + B^t A^(1-t)) <= N(A + B). The proof library and Solution have zero holes;
+    Challenge's intentional statement hole is excluded from these counts. The paper also proves
+    the two weak majorizations of its display (1) for every t and the extension to positive
+    semidefinite inputs for 0 < t < 1; the Lean proves both majorizations in Ky Fan form for
+    0 < t < 1/2 inside the proof, but they are not stated results.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,34 +110,80 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra"]
+      framework: "Codex"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        GPT 6.3 Astra wrote the proof in a local six-hour research run, trying several routes
+        before the one in the paper; its exploratory notes were self-checked only.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        The run was given the catalog's open problems; MI-02 was one of several it took up.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        Three separate GPT 6.1 Sol sessions. The first read the draft line by line, given only the
+        draft and the question. The second re-derived five steps of the draft and tested its
+        intermediate statements numerically, in high precision where they are delicate. The third
+        wrote the Lean statement in a first block and, in two more, the matrix facts, the normal
+        form, the sign symmetry and Lemmas 2 to 4. GPT 6.1 Sol had earlier written
+        lean-schatten-norms, the author's unpublished Lean library from which lean/Proof/Support/
+        is adapted. Builds ran under a local guard with a time limit and a memory cap.
+      prompting_notes: >-
+        The first reviewer was asked for an adversarial line-by-line check and a separate assessment
+        of scope, with no earlier verdict supplied. The second received the draft, the catalog page
+        and five steps to check, and wrote its verdict before reading the first review. The Lean
+        agent received the reviewed draft, both reviews and this repository's conventions; its
+        statement was reviewed and approved before any proof work.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A fresh Claude Opus 5.5 session completed the Lean proof in one block: the positive-part majorization, the
+        final chain, the dilation, the power-integral reduction, operator convexity and the case
+        t = 1/2, checked by full builds and axiom audits under the same guard.
+      prompting_notes: >-
+        It began from the previous progress report and the reviewed draft; any defect in the
+        written proof was to be recorded and stopped for review, and none was found.
   notes: >-
-    Placeholder: who did what, human and AI.
+    The Lean proof follows the reviewed paper; BLUEPRINT.md maps each step to its files and
+    declarations. The singular-value support files in lean/Proof/Support/ are adapted from
+    lean-schatten-norms, an earlier unpublished Lean library by the same author, formalized by
+    GPT 6.1 Sol. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1
+    Sol and Claude Opus 5.5 formalize it in Lean. The author directs the research, verification and
+    exposition. The proof has not been examined in depth by human experts; the novelty of its
+    ideas has not been established. No human expert has reviewed the proof.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    (1) The Lean statement says less than the paper: the norm inequality only, for positive
+    definite inputs, as the catalog asks; it omits the weak majorizations and the semidefinite
+    extension. (2) A unitarily invariant norm is any function on complex n x n matrices with
+    nonnegativity, definiteness, the triangle inequality, absolute homogeneity and invariance
+    under independent left and right unitaries; no normalization or submultiplicativity is
+    assumed, as in the catalog's definition. (3) Powers are CFC.rpow, the real power of each
+    eigenvalue; exponent zero gives the identity, which the positive definite inputs make
+    unambiguous. The catalog's quantifiers over n, A, B and t are used as written.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
-    - "Placeholder"
+    - "GPT 6.1 Sol"
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    reviews/ holds an independent line-by-line review of the written proof by GPT 6.1 Sol, which
+    found it correct, including both weak majorizations, and a second independent check by a
+    separate GPT 6.1 Sol session of five steps and of the scalar lemma over its whole range, also
+    correct; with their
+    derivations, computations and a byte-for-byte copy of the revision both read. reviews/README.md
+    lists every change to the paper since. The repository was rebuilt from a clean copy and the
+    recorded checks run by Claude Opus 5.5. No human expert has reviewed the proof.
 
 alignment:
   namespace: "Result"
   statements:
-    - source: "Placeholder: the source statement"
+    - source: "OpenProblemsInNLA MI-02, problem statement"
       lean: "Result.main_theorem"
       module: "Solution"
-      status: "proved"
+      status: "completed"
       note: >-
-        Placeholder: how the Lean theorem matches the source.
+        For every n >= 1, positive definite complex A and B, t in [0, 1] and every unitarily
+        invariant norm; see fidelity.divergences (2) and (3).

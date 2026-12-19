@@ -1,90 +1,76 @@
-# math
+# NLA-MI-02: Bourin's crossed-Heinz inequality
 
-<!-- In a result repository the title is `# <catalog>-<ID>: <the catalog's title for the problem, exactly>`,
-for example `# NLA-RA-01: Optimal pivot count for RPCholesky trace approximation`. The paragraph under it has three
-parts, in this order: (1) the result in words, opening "Let …", with any limit on the claim; (2) one example a
-reader can check in their head; (3) "This answers problem <ID> of <catalog>, <who asked, or what it asks>[, in the
-negative]; <the best earlier result>." Every section below keeps its heading and its fixed sentences;
-`uv run scripts/check_records.py` checks them. -->
-The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ, through
-every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout and how to start a
-new result.
+Let A and B be positive definite complex matrices of the same order n ≥ 1, and let 0 ≤ t ≤ 1. Then
+‖A^t B^(1−t) + B^t A^(1−t)‖ ≤ ‖A + B‖ for every unitarily invariant norm ‖·‖, that is, every norm that left and
+right unitary factors leave unchanged. For numbers this is the weighted mean inequality: A = 4, B = 1 and t = 1/2
+give 2 + 2 = 4 on the left and 5 on the right; the difficulty is that matrices need not commute. This answers problem MI-02 of OpenProblemsInNLA, Bourin's
+crossed-Heinz question; earlier proofs covered 1/4 ≤ t ≤ 3/4, the operator and Frobenius norms, and 2 × 2 matrices.
 
 ## Status
 
-<!-- Three fixed rows, plus a "Proof data" row only when the proof uses a certificate. In the Paper row, give the
-paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
-read `<first eight hex digits>…`, and reviews/ lists every change since". -->
 | Part | State |
 |---|---|
-| Paper | placeholder, 2 pages (`paper/paper.tex`, SHA-256 `8e489e2c…`). No human review. No checks yet: [reviews/](reviews/README.md) |
+| Paper | final, 7 pages (`paper/paper.tex`, SHA-256 `c25d2c27…`). No human review. AI checks only; the last read `059646ea…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
-<!-- One row per numbered lemma, proposition and theorem of the paper, in paper order, the main theorem last. The
-Lean file is the one the paper's \lean{…} tag names; "none" with "paper only" for a result the Lean does not cover.
-Add one sentence after the closing line only when the Lean states less than the paper. -->
 | Paper | Lean file | Proof |
 |---|---|---|
-| Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
-| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
+| Lemma 2, logarithmic trace inequality | `lean/Proof/LogTraceInequality.lean` | proved |
+| Lemma 3, two scalar estimates | `lean/Proof/ScalarEstimates.lean` | proved |
+| Lemma 4, raised trace inequality | `lean/Proof/RaisedMatrix.lean` | proved |
+| Theorem 1, the weak majorizations for every t, and semidefinite inputs | none | paper only |
+| Theorem 1, the norm inequality | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
-Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md).
+Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md). The paper proves more than the
+Lean states: the Lean proves both weak majorizations in Ky Fan form for 0 < t < 1/2 on the way, but checks only the
+norm inequality, for positive definite inputs as the catalog asks.
 
 ## Main results
 
-<!-- One bullet for each theorem in comparator.json, by its short name, strongest result first; at most one short
-paragraph after them, on definitions or on how the Lean form relates to the catalog's. -->
 Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `Result`; one line for each theorem Comparator checks.
 
-- `main_theorem`: 1 + 1 = 2 in ℝ.
+- `main_theorem`: for every `n ≥ 1`, every `N : UnitarilyInvariantNorm n`, positive definite complex `A` and `B`
+  and `t ∈ [0, 1]`, `N.toFun (A^t * B^(1-t) + B^t * A^(1-t)) ≤ N.toFun (A + B)`, with the powers `CFC.rpow`.
+
+`UnitarilyInvariantNorm n` is any function on complex n × n matrices that is nonnegative, zero only at zero,
+subadditive, absolutely homogeneous and unchanged by independent left and right unitary factors; nothing else, such
+as normalization or submultiplicativity, is assumed. `CFC.rpow` takes the real power of each eigenvalue.
 
 ## How to check it
 
-<!-- Count the Challenge's lines of Lean code without comments or blank lines, then all its lines. Each command keeps
-its comment; the build comment gives the project's build time from the Verification run, and the negative control's
-comment the exact change it must reject. Add one line for a certificate only when the proof uses one. -->
-`lean/Challenge.lean` is the only file to trust: 7 lines of Lean code (30 with comments) that state the theorem.
-Everything else is checked by machine:
+`lean/Challenge.lean` is the only file to trust: 22 lines of Lean code (63 with comments) that define a unitarily
+invariant norm and state the theorem. Everything else is checked by machine:
 
-    lake exe cache get && lake build         # about 9 s for the project after the cache
+    lake exe cache get && lake build         # the project after the Mathlib cache
     uv run scripts/check_boundary.py         # the one target, imports and axioms
-    bash scripts/run_comparator.sh           # Comparator; Linux, or LOCAL=1 on macOS
-    bash scripts/negative_control.sh         # must reject 1 + 1 = 3 in place of 1 + 1 = 2
+    bash scripts/run_comparator.sh           # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh         # must reject N.toFun (A + B) halved on the right
 
 Further checks, each described in its README: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
-<!-- One row per run whose records are saved in verification/, each naming one commit: `uv run scripts/record_run.py`
-runs the four checks on the last commit, saves the records and prints the row. A Palomar row once the
-result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
-the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. Its
-check scripts are every file in scripts/ except check_records.py and record_run.py, which check and record only. -->
 Each check on record, with its revision and date; full records in [verification/](verification/).
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
-| 07be22b | v4.37.0-rc1 | 1,775 jobs, 8.5 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel: passed, 8.7 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 15.5 s | 2026-12-16 |
-| 8664957 | v4.37.0-rc1 | 1,775 jobs, 3.5 s; peak 1.0 GiB | passed; only the three standard axioms | Lean kernel: passed, 6.8 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 14.8 s | 2026-12-16 |
-| 238d3bd | v4.37.0-rc1 | 1,775 jobs, 5.4 s; peak 1.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 10.1 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 17.2 s | 2026-12-18 |
+| e33bb36 | v4.37.0-rc1 | 6,963 jobs, 43 s; peak 4.5 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 104 s; peak 3.6 GiB | baseline accepted; the right side halved rejected, 176 s | 2026-12-19 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 238d3bd, so its
-runs cover every later commit.
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since e33bb36, so its runs
+cover every later commit.
 
 ## Novelty and audience
 
-<!-- Four parts, in this order. (1) "Before this proof the catalog listed <ID> as partially resolved; it now lists it
-as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proof adapts or builds on a source: "The
-proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
-disclosure, from "<model> constructs the proof." to "…has not been established.", word for word as in automation.notes
-in formalization.yaml and in the paper. (4) "The paper is for readers who
-know <…>." Earlier results belong in the opening paragraph. -->
-In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
-and who the paper is for.
+Before this proof the catalog listed MI-02 as partially resolved; it has not yet been submitted to the catalog.
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it
+in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by
+human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see
+[reviews/](reviews/README.md).
+The paper is for readers who know singular values, weak majorization, exterior powers and the polar decomposition.
 
 ## License
 
-<!-- Then one sentence for each ported library: its path here, its source and commit, its license, and that its
-notices are kept. -->
-Apache-2.0; see [LICENSE](LICENSE).
+Apache-2.0; see [LICENSE](LICENSE). `lean/Proof/Support/` adapts files of `lean-schatten-norms`, an unpublished Lean
+library by the same author, at commit `4b373cb`, also Apache-2.0; its notices are kept, and
+[its README](lean/Proof/Support/README.md) and `origin.json` record the source files and every change.

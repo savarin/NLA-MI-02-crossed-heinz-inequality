@@ -1,0 +1,326 @@
+slot.py: exit, exit 0, peak 3.6 GiB, cleanup complete
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [5655/5657] Replayed Challenge
+warning: lean/Challenge.lean:56:8: declaration uses `sorry`
+Build completed successfully (5657 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Result.main_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [5737/5873] Replayed Proof.Support.SpectralOrder
+warning: lean/Proof/Support/SpectralOrder.lean:21:0: automatically included section variable(s) unused in theorem `MI02.Support.re_inner_apply_eigenbasis`:
+  [FiniteDimensional 𝕜 E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional 𝕜 E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/Support/SpectralOrder.lean:51:27: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hdim] at hle
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: lean/Proof/Support/SpectralOrder.lean:32:0: automatically included section variable(s) unused in theorem `MI02.Support.exists_flag_vector`:
+  [FiniteDimensional 𝕜 E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional 𝕜 E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/Support/SpectralOrder.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5741/5873] Replayed Proof.Support.SingularAdjoint
+warning: lean/Proof/Support/SingularAdjoint.lean:51:22: This simp argument is unused:
+  Multiset.map_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [singularList, Function.comp_def, ← T.singularValues_fin rfl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Proof/Support/SingularAdjoint.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/Support/SingularAdjoint.lean:91:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/Support/SingularAdjoint.lean:93:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5743/5873] Replayed Proof.Support.OperatorNorm
+warning: lean/Proof/Support/OperatorNorm.lean:13:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `@[expose] public section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: lean/Proof/Support/OperatorNorm.lean:41:15: This simp argument is unused:
+  hG
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5745/5873] Replayed Proof.Support.IsometryFamilies
+warning: lean/Proof/Support/IsometryFamilies.lean:35:0: automatically included section variable(s) unused in theorem `MI02.Support.familyIsometry_apply`:
+  [FiniteDimensional 𝕜 E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional 𝕜 E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/Support/IsometryFamilies.lean:54:0: automatically included section variable(s) unused in theorem `MI02.Support.operatorNorm_isometry_le_one`:
+  [FiniteDimensional 𝕜 F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional 𝕜 F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5987/6347] Replayed Proof.Support.Substochastic
+warning: lean/Proof/Support/Substochastic.lean:63:8: `substochastic_rearrangement` does not use the following hypothesis in its type:
+  • [DecidableEq n] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [6463/6943] Replayed Proof.SignSymmetry
+warning: lean/Proof/SignSymmetry.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6829/6943] Replayed Proof.PositiveApproximation
+warning: lean/Proof/PositiveApproximation.lean:24:0: automatically included section variable(s) unused in theorem `Proof.posDef_add_pos_identity`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/PositiveApproximation.lean:24:8: `posDef_add_pos_identity` does not use the following hypothesis in its type:
+  • [Fintype ι] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: lean/Proof/PositiveApproximation.lean:37:8: `tendsto_positive_regularization` does not use the following hypothesis in its type:
+  • [Fintype ι] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: lean/Proof/PositiveApproximation.lean:50:0: automatically included section variable(s) unused in theorem `Proof.continuous_re_trace`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/PositiveApproximation.lean:50:8: `continuous_re_trace` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [6831/6943] Replayed Proof.TraceComparison
+warning: lean/Proof/TraceComparison.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6871/6943] Replayed Proof.NormalizedProduct
+warning: lean/Proof/NormalizedProduct.lean:154:70: This simp argument is unused:
+  Matrix.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalH, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, hZ, two_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6879/6943] Replayed Proof.HyperbolicSign
+warning: lean/Proof/HyperbolicSign.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6881/6943] Replayed Proof.SignCayley
+warning: lean/Proof/SignCayley.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6887/6943] Replayed Proof.LogResolvent
+warning: lean/Proof/LogResolvent.lean:25:0: automatically included section variable(s) unused in theorem `Proof.posDef_add_nonneg_identity`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: lean/Proof/LogResolvent.lean:25:8: `posDef_add_nonneg_identity` does not use the following hypothesis in its type:
+  • [Fintype ι] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: lean/Proof/LogResolvent.lean:65:61: This simp argument is unused:
+  Matrix.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [matrixComm, Matrix.mul_sub, Matrix.sub_mul, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul,
+    Matrix.mul_one, Matrix.one_mul, smul_sub, smul_add, Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Proof/LogResolvent.lean:65:77: This simp argument is unused:
+  Matrix.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [matrixComm, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.mul_smul, Matrix.smul_mul,
+    Matrix.mul_one, Matrix.one_mul, smul_sub, smul_add, Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Proof/LogResolvent.lean:67:18: This simp argument is unused:
+  smul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [matrixComm, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul,
+    Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul, smul_sub, Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6889/6943] Replayed Proof.LogPath
+warning: lean/Proof/LogPath.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6891/6943] Replayed Proof.RaisedScalar
+warning: lean/Proof/RaisedScalar.lean:144:24: This simp argument is unused:
+  neg_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [raisedWeight, not_le.mpr hx, hx.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Proof/RaisedScalar.lean:155:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6893/6943] Replayed Proof.LogScalarIntegral
+warning: lean/Proof/LogScalarIntegral.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6897/6943] Replayed Proof.LogMatrixIntegral
+warning: lean/Proof/LogMatrixIntegral.lean:43:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogMatrixIntegral.lean:109:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6899/6943] Replayed Proof.LogDomination
+warning: lean/Proof/LogDomination.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogDomination.lean:78:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogDomination.lean:91:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6901/6943] Replayed Proof.LogResolventBaseline
+warning: lean/Proof/LogResolventBaseline.lean:75:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogResolventBaseline.lean:91:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogResolventBaseline.lean:109:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogResolventBaseline.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6903/6943] Replayed Proof.LogDerivative
+warning: lean/Proof/LogDerivative.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogDerivative.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogDerivative.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/LogDerivative.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6906/6958] Replayed Proof.SeriesComparison
+warning: lean/Proof/SeriesComparison.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/SeriesComparison.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6908/6958] Replayed Proof.LogTraceInequality
+warning: lean/Proof/LogTraceInequality.lean:99:62: This simp argument is unused:
+  Matrix.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_smul, NormedSpace.exp_zero, Matrix.one_mul, one_smul, mul_zero, mul_one, sub_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6910/6958] Replayed Proof.RaisedTrace
+warning: lean/Proof/RaisedTrace.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6912/6958] Replayed Proof.NormalizedSpectrum
+warning: lean/Proof/NormalizedSpectrum.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6918/6958] Replayed Proof.SpectralSeriesComparison
+warning: lean/Proof/SpectralSeriesComparison.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: lean/Proof/SpectralSeriesComparison.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6920/6958] Replayed Proof.RaisedOverlap
+warning: lean/Proof/RaisedOverlap.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6922/6958] Replayed Proof.RaisedMatrix
+warning: lean/Proof/RaisedMatrix.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6928/6958] Replayed Proof.SortedSpectrum
+warning: lean/Proof/SortedSpectrum.lean:40:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Proof/SortedSpectrum.lean:94:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.isLt`.
+
+To allow numeric projections for all terms of type `Fin`, add `@[allow_numeric_proj]` at the declaration site of `Fin`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [6934/6958] Replayed Proof.SignedDomination
+warning: lean/Proof/SignedDomination.lean:102:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: lean/Proof/SignedDomination.lean:120:32: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: lean/Proof/SignedDomination.lean:102:33: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Proof/SignedDomination.lean:120:61: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Proof/SignedDomination.lean:102:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: lean/Proof/SignedDomination.lean:120:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [6952/6958] Replayed Proof.Main
+warning: lean/Proof/Main.lean:30:30: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (6958 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Result.main_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

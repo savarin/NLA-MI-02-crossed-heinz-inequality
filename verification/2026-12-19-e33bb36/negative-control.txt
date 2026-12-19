@@ -1,0 +1,15 @@
+slot.py: exit, exit 0, peak 3.6 GiB, cleanup complete
+[1/3] Baseline: Comparator must accept comparator.json as written
+      Baseline accepted
+[2/3] Changing the statement of Result.main_theorem ...
+[3/3] Comparator must now reject Result.main_theorem ...
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (6958 jobs).
+error: Challenge and solution theorem statement do not match: 'Result.main_theorem'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Result.main_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+PASS: Comparator rejected the changed statement
+Restoring the original Challenge and rebuilding ...
