@@ -64,8 +64,8 @@ cover every later commit.
 
 ## Novelty and audience
 
-Before this proof the catalog listed MI-02 as partially resolved; it was submitted to the catalog on 20 December
-2026 (pull request #471).
+Before this proof the catalog listed MI-02 as partially resolved; it now lists it as Lean verified (pull request
+#471).
 GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it
 in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by
 human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see
