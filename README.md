@@ -4,7 +4,9 @@ Let A and B be positive definite complex matrices of the same order n ≥ 1, and
 ‖A^t B^(1−t) + B^t A^(1−t)‖ ≤ ‖A + B‖ for every unitarily invariant norm ‖·‖, that is, every norm that left and
 right unitary factors leave unchanged. For numbers this is the weighted mean inequality: A = 4, B = 1 and t = 1/2
 give 2 + 2 = 4 on the left and 5 on the right; the difficulty is that matrices need not commute. This answers problem MI-02 of OpenProblemsInNLA, Bourin's
-crossed-Heinz question; earlier proofs covered 1/4 ≤ t ≤ 3/4, the operator and Frobenius norms, and 2 × 2 matrices.
+crossed-Heinz question; earlier proofs covered 1/4 ≤ t ≤ 3/4, the operator and Frobenius norms, and 2 × 2 matrices,
+and a preprint by Tian and Xu (arXiv:2611.35532, 26 November 2026) gives a separate proof for positive
+semidefinite inputs and every 0 < t < 1.
 
 ## Status
 
@@ -62,7 +64,8 @@ cover every later commit.
 
 ## Novelty and audience
 
-Before this proof the catalog listed MI-02 as partially resolved; it has not yet been submitted to the catalog.
+Before this proof the catalog listed MI-02 as partially resolved; it was submitted to the catalog on 20 December
+2026 (pull request #471).
 GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it
 in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by
 human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see
