@@ -13,7 +13,8 @@ It checks the rules of TEMPLATE.md's rule table that a script can check:
   fields, comparator.json, the Lake package name and the paper's front matter;
 - the frozen evidence: every SHA-256 an audit cites matches a file version in the history, or has a row in the
   reviews index's table of cited files kept elsewhere (a link at a fixed commit, "lost: …" or "not published: …"),
-  and no copy in reviews/revisions/ duplicates a file the history already holds.
+  and a copy in reviews/revisions/ of a file the history already holds stays only when an audit, or a record
+  listed under "Records kept with the revisions" in the reviews index, names it.
 With --template it also lists every machinery file behind the template's current version, and compares the Lake
 files with the template's. It prints one line per check and exits 1 if any fails. This script, record_run.py and
 template-files.json are not covered by a run: they check and record, and decide nothing about the proof.
@@ -60,6 +61,7 @@ YAML_KEYS = ["version", "project", "classification", "sources", "status", "autom
              "alignment"]
 DIFFERENCES = "## Differences from the template"
 ELSEWHERE = "## Cited files kept elsewhere"
+RECORDS = "## Records kept with the revisions"
 KINDS = "referee|mathematics-check|reader-test|statement-review|lean-review|records-audit"
 REVIEW = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-(ai|human)-({KINDS})(-(\d+|round-one))?(\.md)?$")
 COMMANDS = ["lake exe cache get && lake build", "uv run scripts/check_boundary.py", "bash scripts/run_comparator.sh",
@@ -298,6 +300,36 @@ def kept_elsewhere():
             if len(r) == 3}
 
 
+def kept_records():
+    """The reviews index's list of records kept with the revisions: path under reviews/ -> what it is."""
+    text = read("reviews/README.md") or ""
+    heading = re.search(rf"^{re.escape(RECORDS)}[ \t]*$", text, flags=re.M)
+    if not heading:
+        return {}
+    part = re.split(r"^## ", text[heading.end():], maxsplit=1, flags=re.M)[0]
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^- `(revisions/[^`]+)`: (.*)$", part, flags=re.M)}
+
+
+def named_copies(copies, audits, records):
+    """The copies in reviews/revisions/ that an audit, or a listed record, names, directly or through records it names.
+    A name is the copy's path from the repository root, from reviews/, or from the naming file's folder."""
+    def names(source, path):
+        text = read(source) or ""
+        local = path[len(source.rsplit("/", 1)[0]) + 1:] if path.startswith(source.rsplit("/", 1)[0] + "/") else None
+        return path in text or path[len("reviews/"):] in text or (local is not None and local in text)
+    sources = list(audits) + ["reviews/" + r for r in records]
+    seen, reached = set(sources), set()
+    while sources:
+        source = sources.pop()
+        for path in copies:
+            if path not in reached and names(source, path):
+                reached.add(path)
+                if path.endswith((".md", ".json", ".txt")) and path not in seen:
+                    seen.add(path)
+                    sources.append(path)
+    return reached
+
+
 def evidence(files):
     audits = [f for f in files if f.startswith("reviews/") and f.count("/") == 1 and f.endswith(".md")
               and f != "reviews/README.md"]
@@ -329,10 +361,18 @@ def evidence(files):
     copies = [ln.split("\t", 1) for ln in git("ls-tree", "-r", "HEAD", "reviews/revisions").stdout.splitlines()]
     current = {ln.split()[2] for ln in git("ls-tree", "-r", "HEAD").stdout.splitlines()
                if not ln.split("\t", 1)[1].startswith("reviews/")}
-    duplicates = [path for meta, path in copies if meta.split()[2] in outside]
-    live = [path for meta, path in copies if meta.split()[2] in current]
-    check(not duplicates, f"reviews/revisions/ keeps only revisions that are not commits here: {len(duplicates)} "
-          f"copies duplicate files in the history, {len(live)} of them files still in the tree"
+    records = kept_records()
+    paths = [path for meta, path in copies]
+    check(all(("reviews/" + r) in paths for r in records) and all(records.values()),
+          f"every record under \"{RECORDS[3:]}\" is a file in reviews/revisions/ and says what it is: "
+          f"{[r for r in records if ('reviews/' + r) not in paths or not records[r]] or 'all are'}")
+    named = named_copies(paths, [f for f in files if f.startswith("reviews/") and f != "reviews/README.md"
+                                 and not f.startswith("reviews/revisions/")], records)
+    duplicates = [path for meta, path in copies if meta.split()[2] in outside
+                  and path not in named and path[len("reviews/"):] not in records]
+    live = [path for path in duplicates if path in {p for m, p in copies if m.split()[2] in current}]
+    check(not duplicates, f"reviews/revisions/ keeps a copy of a file the history holds only when an audit or a listed "
+          f"record names it: {len(duplicates)} unnamed, {len(live)} of them files still in the tree"
           f"{(', e.g. ' + duplicates[0]) if duplicates else ''}")
 
 

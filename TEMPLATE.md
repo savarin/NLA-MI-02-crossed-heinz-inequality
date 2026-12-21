@@ -53,7 +53,10 @@ Every file has one of four kinds, and `scripts/check_records.py` checks each kin
   `verification/`): never edited once committed. Every SHA-256 an audit cites must match a file version in the
   history, or have a row in the reviews index's table of cited files kept elsewhere: a link at a fixed commit for
   someone else's file, or "lost: …" or "not published: …" with the reason. A copy belongs in `revisions/` only when
-  the revision read is not a commit of this repository.
+  the revision read is not a commit of this repository, or when an audit, or a record listed in the reviews index
+  under "Records kept with the revisions", names it, so that a packet given to a reader stays whole. Such records
+  (the author's notes on what changed between readings, the list of files a reader was given) stay in
+  `revisions/`, each listed with what it is; a reviewer checks that each is what its line says.
 
 The script checks structure; whether a section answers its question is for a reviewer.
 

@@ -23,7 +23,9 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 5. **What was not checked**, said plainly.
 
 After the audits, list what changed in the paper since the last one, so that no audit is credited
-with text it never read.
+with text it never read. A record kept in `revisions/` beside the copies, such as the author's notes on
+what changed between readings or the list of files a reader was given, is listed under
+`## Records kept with the revisions`, one line each: `` - `revisions/<file>`: what it is ``.
 
 An example verdict line:
 
