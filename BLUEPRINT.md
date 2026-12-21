@@ -1,6 +1,6 @@
 # Blueprint
 
-How the Lean proof in `lean/` follows the paper, `paper/paper.tex`. The statement in `lean/Challenge.lean` was
+How the Lean proof in `lean/` follows the paper, `paper/preprint.tex`. The statement in `lean/Challenge.lean` was
 approved on 15 December 2026 with two docstring fixes the approval asked for, and has not changed since (SHA-256
 `e851b0fd…`). Line numbers below are those of the reviewed draft, which both reviews cite; `reviews/revisions/`
 keeps it, and the paper's equation, lemma and theorem numbers are the same.

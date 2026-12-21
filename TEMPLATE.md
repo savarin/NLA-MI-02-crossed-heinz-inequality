@@ -17,7 +17,7 @@ cleanly into every result repository.
     │                    formalization.yaml   who did what, sources, AI use (the registry reads this)
     │                    comparator.json      which theorem the checker must verify, and which axioms are allowed
     │
-    ├─ FOR PEOPLE        paper/               README.md (how we write) · paper.tex → paper.pdf
+    ├─ FOR PEOPLE        paper/               README.md (how we write) · preprint.tex → preprint.pdf
     │                                         style.sty (the look) · refs.bib · figures/
     │
     ├─ FOR THE MACHINE   lean/                Challenge.lean · Solution.lean · Proof.lean
@@ -83,7 +83,7 @@ So the Challenge keeps three rules, and `scripts/check_boundary.py` enforces the
 The template ships with a complete, trivial result, 1 + 1 = 2 in ℝ, so every piece is exercised
 before any real mathematics arrives:
 
-    paper/paper.tex    Lemma 2.1 (Example lemma). 1 + 1 = 2.          Lean: lean/Proof/ExampleLemma.lean
+    paper/preprint.tex Lemma 2.1 (Example lemma). 1 + 1 = 2.       Lean: lean/Proof/ExampleLemma.lean
            │ same name
     lean/Proof/ExampleLemma.lean   theorem example_lemma : (1:ℝ) + 1 = 2 := by norm_num
     lean/Proof/Main.lean           theorem main_theorem  := example_lemma
@@ -126,7 +126,7 @@ Nothing in the tree needs renaming. Replace the text in:
     bash scripts/negative_control.sh       # the check is not vacuous
     uv run scripts/record_run.py           # the four checks once, records saved in verification/
     uv run scripts/check_records.py        # README and layout follow the standard
-    cd paper && latexmk -pdf paper.tex     # the PDF; by-products are git-ignored
+    cd paper && latexmk -pdf preprint.tex  # the PDF; by-products are git-ignored
 
 Python scripts run with `uv run`; the ones above need only the standard library. A script that needs a
 package declares it in an inline `# /// script` block, so `uv run` installs it on the fly.
@@ -209,7 +209,7 @@ changes a machinery file, it rewrites the manifest with
 4. `comparator.json` and `scripts/check_boundary.py`, what "checked" means
 5. `scripts/negative_control.sh`, checking the checker
 6. `paper/README.md`, the writing guide
-7. `paper/paper.tex` and `style.sty`, the paper itself
+7. `paper/preprint.tex` and `style.sty`, the paper itself
 8. `BLUEPRINT.md`, the map between the halves
 9. `formalization.yaml`, credit and metadata
 10. `.github/workflows/` and `lakefile.toml`, building it anywhere

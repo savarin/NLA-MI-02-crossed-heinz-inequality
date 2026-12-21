@@ -28,7 +28,7 @@ sources:
       - "Ezzeri Esa"
     type: "original-proof"
     id: "https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality"
-    location: "paper/paper.pdf and the Lean proof in this repository"
+    location: "paper/preprint.pdf and the Lean proof in this repository"
     relationship: "other"
     author_endorsement: "participated"
     note: >-

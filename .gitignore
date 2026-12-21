@@ -1,7 +1,7 @@
 # cache and other artifacts produced by Lean's Lake build tool
 .lake/
 
-# LaTeX by-products; paper/paper.pdf itself is committed
+# LaTeX by-products; paper/preprint.pdf itself is committed
 paper/*.aux
 paper/*.bbl
 paper/*.blg

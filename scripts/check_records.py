@@ -40,7 +40,7 @@ SECTIONS = ["Status", "Main results", "How to check it", "Verification", "Novelt
 TOP = {".github", ".gitignore", "BLUEPRINT.md", "comparator.json", "formalization.yaml", "lake-manifest.json",
        "lakefile.toml", "lean-toolchain", "lean", "LICENSE", "paper", "README.md", "reviews", "scripts",
        "TEMPLATE.md", "verification", "support"}
-PAPER = {"README.md", "paper.tex", "paper.pdf", "refs.bib", "style.sty", "figures"}
+PAPER = {"README.md", "preprint.tex", "preprint.pdf", "refs.bib", "style.sty", "figures"}
 SCRIPTS = {"build.py", "check_boundary.py", "check_records.py", "negative_control.sh", "negative-control.json",
            "record_run.py", "run_comparator.sh", "checks", "template-files.json"}
 LEAN = {"Challenge.lean", "Solution.lean", "Proof.lean", "Proof"}
@@ -337,8 +337,10 @@ def evidence(files):
 
 
 def front_matter():
-    tex = read("paper/paper.tex") or ""
+    tex = read("paper/preprint.tex") or ""
     check(bool(re.search(r"\\title\{[^}]+", tex)), "paper has a title")
+    check(bool(re.search(r"^\\date\{Preprint, \d{1,2} [A-Z][a-z]+ \d{4}\. Not peer reviewed\.\}$", tex, flags=re.M)),
+          "page one says: Preprint, <day month year>. Not peer reviewed.")
     author = re.search(r"\\author\{([^}]*)\}", tex)
     check(not author or not author.group(1).strip(), "paper names no author")
     check("\\begin{abstract}" in tex, "paper has an abstract")
@@ -421,10 +423,10 @@ def readme(text, files, template, ident, catalog, formal=False):
               "Source row: the source, then its statement review, linking reviews/")
     if not formal and len(rows) >= 3:
         paper = rows[0][1]
-        sha = hashlib.sha256((ROOT / "paper/paper.tex").read_bytes()).hexdigest()[:8]
-        head = re.match(r"^(final|placeholder), \d+ pages \(`paper/paper\.tex`, SHA-256 `([0-9a-f]{8})…`\)\. "
+        sha = hashlib.sha256((ROOT / "paper/preprint.tex").read_bytes()).hexdigest()[:8]
+        head = re.match(r"^(final|placeholder), \d+ pages \(`paper/preprint\.tex`, SHA-256 `([0-9a-f]{8})…`\)\. "
                         r"No human review\. (.*)$", paper)
-        check(bool(head) and head.group(2) == sha, f"Paper row: fixed form, and SHA-256 {sha}… of paper/paper.tex")
+        check(bool(head) and head.group(2) == sha, f"Paper row: fixed form, and SHA-256 {sha}… of paper/preprint.tex")
         if head:
             tail = head.group(3)
             earlier = re.match(r"^AI checks only; the last read `[0-9a-f]{8}…`, and reviews/ lists every change since: "

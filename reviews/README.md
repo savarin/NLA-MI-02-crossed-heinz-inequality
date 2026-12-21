@@ -27,7 +27,7 @@ with text it never read.
 
 An example verdict line:
 
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
 > the remark in Section 3 not checked.
 
 ## Audits in this folder
@@ -68,6 +68,10 @@ body against the reviewed source finds only these changes:
 - Labels on the headings of Sections 2 and 5, so that the front matter can refer to them.
 - The template's document class and style; the theorem and equation numbers are kept.
 - A new closing section: AI disclosure and references.
+
+On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
+`paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 20 December 2026. Not peer reviewed." Audits
+name the paper by its old file name.
 
 ## Cited files kept elsewhere
 
