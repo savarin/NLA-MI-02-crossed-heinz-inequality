@@ -3,6 +3,7 @@
 
 Usage, from the repository root:   uv run scripts/check_records.py [another repository] [--template ../math]
 In the template only:              uv run scripts/check_records.py --write-manifest <version>
+Write paper/README.md's facts:     uv run scripts/check_records.py --write-paper-readme
 
 It checks the rules of TEMPLATE.md's rule table that a script can check:
 - the layout: the top-level entries, paper/, lean/, support/, verification/, reviews/ and the Comparator file;
@@ -10,7 +11,10 @@ It checks the rules of TEMPLATE.md's rule table that a script can check:
   names it under "## Differences from the template", with a reason;
 - the shaped documents: README (title, opening sentence, six sections, fixed sentences, counts against the files,
   nothing a Verification run covers changed since its commit), BLUEPRINT headings, the reviews index, the yaml
-  fields, comparator.json, the Lake package name and the paper's front matter;
+  fields, comparator.json, the Lake package name, the paper's front matter, and paper/README.md: its facts as
+  --write-paper-readme gives them from the paper's files, and its Highlights, written by hand, at most three
+  bullets, each naming the part of the paper it reports (a numbered section, page one, the abstract, or an
+  unnumbered section's title in double quotes);
 - the frozen evidence: every SHA-256 an audit cites matches a file version in the history, or has a row in the
   reviews index's table of cited files kept elsewhere (a link at a fixed commit, "lost: …" or "not published: …"),
   and a copy in reviews/revisions/ of a file the history already holds stays only when an audit, or a record
@@ -28,11 +32,13 @@ import json
 import re
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 ARGS = sys.argv[1:]
 TEMPLATE_ROOT = Path(ARGS[ARGS.index("--template") + 1]).resolve() if "--template" in ARGS else None
 MANIFEST_VERSION = ARGS[ARGS.index("--write-manifest") + 1] if "--write-manifest" in ARGS else None
+WRITE_PAPER_PAGE = "--write-paper-readme" in ARGS
 POSITIONAL = [a for i, a in enumerate(ARGS)
               if not a.startswith("--") and (i == 0 or ARGS[i - 1] not in ("--template", "--write-manifest"))]
 ROOT = Path(POSITIONAL[0]).resolve() if POSITIONAL else Path(__file__).resolve().parent.parent
@@ -50,8 +56,7 @@ MACHINERY = {".gitignore": ALL, "LICENSE": ALL, "lean-toolchain": ALL, "TEMPLATE
              ".github/workflows/build.yml": ALL, ".github/workflows/palomar-preflight.yml": ALL,
              "scripts/build.py": ALL, "scripts/check_boundary.py": ALL, "scripts/check_records.py": ALL,
              "scripts/negative_control.sh": ALL, "scripts/record_run.py": ALL, "scripts/run_comparator.sh": ALL,
-             "paper/README.md": ("result", "template"), "paper/style.sty": ("result", "template"),
-             "reviews/README.md#guide": ALL}
+             "paper/style.sty": ("result", "template"), "reviews/README.md#guide": ALL}
 MANIFEST = "scripts/template-files.json"
 BLUEPRINT = ["Target", "Proof route", "Key lemmas", "Pitfalls", "Code mapping"]
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -69,7 +74,13 @@ COMMANDS = ["lake exe cache get && lake build", "uv run scripts/check_boundary.p
 COVERED = ["lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain", "comparator.json", "scripts",
            "support"]
 UNCOVERED = [":(exclude)scripts/check_records.py", ":(exclude)scripts/record_run.py", f":(exclude){MANIFEST}",
-             ":(exclude)support/README.md"]
+             ":(exclude)support/README.md", ":(exclude)scripts/checks/README.md"]
+PAPER_PAGE = "paper/README.md"
+HAND = "- By hand:"
+HIGHLIGHTS_PLACEHOLDER = (f"{HAND} at most three bullets on what is special here, such as the open problem, the "
+                          "angle the proof takes, or what it leaves open; each says only what the paper says, and "
+                          "names the section that says it.")
+PLACE = re.compile(r"\b(Sections? [0-9A-Z]|[Pp]age one|[Tt]he abstract)")
 NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 LINKS = {
     "paper_tail_this": "AI checks only; the last read this revision: [reviews/](reviews/README.md)",
@@ -161,7 +172,7 @@ def read(path, root=None):
 
 
 def guide_part(text):
-    """The text of reviews/README.md before its first `## ` heading: the template's guide."""
+    """The text of reviews/README.md before its first `## ` heading: the template's opening."""
     return re.split(r"^## ", text, maxsplit=1, flags=re.M)[0].rstrip() + "\n"
 
 
@@ -209,6 +220,110 @@ def machinery(profile):
         behind = [p for p in MACHINERY if profile in MACHINERY[p] and machinery_hash(p) != current["files"].get(p)
                   and p.split("#")[0] not in listed]
         check(not behind, f"no machinery behind the template: behind {behind or 'none'}")
+
+
+def braced(text, start):
+    """The text inside the brace group that opens at text[start]."""
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] in "{}" and text[i - 1] != "\\":
+            depth += 1 if text[i] == "{" else -1
+            if depth == 0:
+                return text[start + 1:i]
+    return text[start + 1:]
+
+
+def plain(tex):
+    """A LaTeX title as Markdown: line breaks and ties become spaces, emphasis becomes *...*; math stays."""
+    tex = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", tex)
+    tex = re.sub(r"\\(?:emph|textit)\{([^{}]*)\}", r"*\1*", tex)
+    tex = re.sub(r"\\\\(\[[^\]]*\])?", " ", tex).replace("~", " ").replace("---", "—").replace("--", "–")
+    return " ".join(tex.split())
+
+
+def pdf_pages(path):
+    """A PDF's page count, read from its page tree, compressed or not."""
+    data = path.read_bytes()
+    chunks = [data]
+    for m in re.finditer(rb"stream\r?\n", data):
+        try:
+            chunks.append(zlib.decompressobj().decompress(data[m.end():]))
+        except zlib.error:
+            pass
+    counts = [int(c) for chunk in chunks
+              for d in re.findall(rb"<<((?:(?!<<|>>).)*?/Type\s*/Pages\b(?:(?!<<|>>).)*?)>>", chunk, flags=re.S)
+              for c in re.findall(rb"/Count\s+(\d+)", d)]
+    return max(counts) if counts else None
+
+
+def highlights(text):
+    """The Highlights section of paper/README.md, the one part written by hand, or the placeholder."""
+    m = re.search(r"^## Highlights\n(.*?)(?=^## |\Z)", text, flags=re.M | re.S)
+    return m.group(1).strip() if m and m.group(1).strip() else HIGHLIGHTS_PLACEHOLDER
+
+
+def paper_page(files, old):
+    """paper/README.md as the paper's files give it, keeping the Highlights written by hand in `old`."""
+    tex = read("paper/preprint.tex") or ""
+    m = re.search(r"\\title(\[[^\]]*\])?\{", tex)
+    title = plain(braced(tex, m.end() - 1)) if m else "(no title)"
+    date = re.search(r"^\\date\{Preprint, (\d{1,2} [A-Z][a-z]+ \d{4})\.", tex, flags=re.M)
+    pdf, source = ROOT / "paper/preprint.pdf", ROOT / "paper/preprint.tex"
+    pages = (pdf_pages(pdf) if pdf.exists() else None) or "?"
+    sha = hashlib.sha256(source.read_bytes()).hexdigest()[:8] if source.exists() else "?"
+    contents, number, appendix = [], 0, False
+    body = tex.split("\\begin{document}", 1)[-1]
+    for m in re.finditer(r"^\\(appendix\b|section(\*?)(\[[^\]]*\])?\{)", body, flags=re.M):
+        if m.group(1).startswith("appendix"):
+            number, appendix = 0, True
+            continue
+        name = plain(braced(body, m.end() - 1))
+        if m.group(2):
+            contents.append(f"- {name}")
+        else:
+            number += 1
+            contents.append(f"- **{chr(64 + number) if appendix else number}** {name}")
+    names = {f.split("/", 1)[1] for f in files if f.startswith("paper/") and f != PAPER_PAGE}
+    roles = {"preprint.pdf": f"the paper, {pages} pages", "preprint.tex": f"its source, SHA-256 `{sha}…`",
+             "refs.bib": "the references", "style.sty": "the style shared by papers made from the template"}
+    rows = [f"| [{n}]({n}) | {role} |" for n, role in roles.items() if n in names]
+    figures = sorted(n for n in names if n.startswith("figures/"))
+    if "figures/README.md" in figures:
+        rows.append("| [figures/](figures/README.md) | the figures' sources, each described there |")
+    else:
+        rows += [f"| [{n}]({n}) | a figure's source |" for n in figures]
+    return "\n".join([
+        "# Paper", "", f"*{title}*", "",
+        f"A preprint dated {date.group(1) if date else '(no date)'}, not peer reviewed: "
+        f"[preprint.pdf](preprint.pdf), {pages} pages.",
+        "[BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.", "",
+        "## Highlights", "", highlights(old), "", "## Contents", "", *contents, "",
+        "## Files", "", "| File | What it is |", "|---|---|", *rows, "",
+        "Build the PDF here with `latexmk -pdf preprint.tex`.", "", "## Checks", "",
+        "Who checked this paper, what each audit read, and what changed since: [reviews/](../reviews/README.md).",
+        ""])
+
+
+def write_paper_page(files):
+    old = read(PAPER_PAGE) or ""
+    (ROOT / PAPER_PAGE).write_text(paper_page(files, old))
+    hand = highlights(read(PAPER_PAGE))
+    print(f"wrote {PAPER_PAGE}" + (": now write its Highlights by hand" if hand.startswith(HAND) else ""))
+
+
+def paper_readme(files):
+    old = read(PAPER_PAGE) or ""
+    check(old == paper_page(files, old), f"{PAPER_PAGE} has the paper's title, date, pages, SHA-256, sections and "
+          "files: rewrite them with --write-paper-readme")
+    hand = highlights(old)
+    bullets = [" ".join(b.split()) for b in re.split(r"^- ", hand, flags=re.M)[1:]]
+    check(not hand.startswith(HAND) and hand.startswith("- "), f"{PAPER_PAGE}'s Highlights are written by hand")
+    check(1 <= len(bullets) <= 3, f"{PAPER_PAGE}'s Highlights have one to three bullets: {len(bullets)}")
+    tex = read("paper/preprint.tex") or ""
+    unnumbered = [plain(braced(tex, m.end() - 1)) for m in re.finditer(r"^\\(?:sub)*section\*\{", tex, flags=re.M)]
+    unplaced = [b.split(".")[0][:40] for b in bullets
+                if not PLACE.search(b) and not any(f'"{t}"' in b for t in unnumbered)]
+    check(not unplaced, f"each Highlight names the section it reports: unplaced {unplaced or 'none'}")
 
 
 def lake(profile, ident):
@@ -572,6 +687,12 @@ def main():
     files = tracked()
     text = (ROOT / "README.md").read_text()
     template = strip_comments(text).splitlines()[0].strip() == "# math"
+    if WRITE_PAPER_PAGE:
+        if not template and not re.match(r"^[A-Z]+-[A-Z]{2}-\d{2}", ROOT.name):
+            print("--write-paper-readme runs only in a result repository or the template")
+            return 1
+        write_paper_page(files)
+        return 0
     if MANIFEST_VERSION:
         if not template:
             print("--write-manifest runs only in the template")
@@ -591,6 +712,8 @@ def main():
     reviews_index(files, profile)
     if profile == "result":
         front_matter()
+    if profile in ("result", "template"):
+        paper_readme(files)
     evidence(files)
     readme(text, files, template, ident, catalog, formal)
     print(f"{len(failures)} failed" if failures else "all records checks pass")

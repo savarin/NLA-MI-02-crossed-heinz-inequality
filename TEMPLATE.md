@@ -17,7 +17,7 @@ cleanly into every result repository.
     │                    formalization.yaml   who did what, sources, AI use (the registry reads this)
     │                    comparator.json      which theorem the checker must verify, and which axioms are allowed
     │
-    ├─ FOR PEOPLE        paper/               README.md (how we write) · preprint.tex → preprint.pdf
+    ├─ FOR PEOPLE        paper/               README.md (the paper's page) · preprint.tex → preprint.pdf
     │                                         style.sty (the look) · refs.bib · figures/
     │
     ├─ FOR THE MACHINE   lean/                Challenge.lean · Solution.lean · Proof.lean
@@ -41,12 +41,13 @@ cleanly into every result repository.
 
 Every file has one of four kinds, and `scripts/check_records.py` checks each kind's rule as far as a script can:
 
-- **Machinery** (the scripts, workflows, `TEMPLATE.md`, `paper/README.md`, `paper/style.sty`, the guide at the top
-  of `reviews/README.md`, `LICENSE`, `.gitignore`, `lean-toolchain`): the same bytes as the template version named
-  in `scripts/template-files.json`. A result that must differ names the file and the reason in `support/README.md`
+- **Machinery** (the scripts, workflows, `TEMPLATE.md`, `paper/style.sty`, the opening of `reviews/README.md`,
+  `LICENSE`, `.gitignore`, `lean-toolchain`): the same bytes as the template version named in
+  `scripts/template-files.json`. A result that must differ names the file and the reason in `support/README.md`
   under "Differences from the template".
 - **Shaped documents** (`README.md`, `BLUEPRINT.md`, the reviews index, `formalization.yaml`, `comparator.json`, the
-  Lake files, the paper's front matter): the content is the result's, the shape is the template's.
+  Lake files, the paper's front matter, `paper/README.md`): the content is the result's, the shape is the
+  template's.
 - **Free content** (`lean/Proof/`, the paper's body, `support/`, `scripts/checks/`): only the place and the names
   are fixed.
 - **Frozen evidence** (the audits in `reviews/`, copies in `reviews/revisions/`, the run records in
@@ -111,12 +112,16 @@ instead of using GitHub's "Use this template" button, so that later fixes can st
 Nothing in the tree needs renaming. Replace the text in:
 
 - `README.md`, `paper/`, `BLUEPRINT.md` and `formalization.yaml`;
+- `paper/README.md`: write it with `uv run scripts/check_records.py --write-paper-readme`, then its
+  Highlights by hand (see "The paper's page");
 - `lean/Challenge.lean` and its namespace `Result`, then `lean/Solution.lean` and `lean/Proof/`;
 - `comparator.json` and `scripts/negative-control.json`;
 - the package name in `lakefile.toml` and `lake-manifest.json`: the catalog ID in lower case
   (`nla-sp-01`), or the repository's name for a formalization of a published theorem. A name with
   hyphens needs French quotes in the manifest, `"«nla-sp-01»"`, or Lake refuses to start;
-- `support/README.md`: what `support/` holds, or that the proof needs nothing there.
+- `support/README.md`: what `support/` holds, each file named with what it is, or that the proof needs
+  nothing there. A machinery file that must differ is listed there under "Differences from the template",
+  with the reason.
 
 ## Building and checking
 
@@ -129,6 +134,7 @@ Nothing in the tree needs renaming. Replace the text in:
     bash scripts/negative_control.sh       # the check is not vacuous
     uv run scripts/record_run.py           # the four checks once, records saved in verification/
     uv run scripts/check_records.py        # README and layout follow the standard
+    uv run scripts/check_records.py --write-paper-readme   # paper/README.md from the paper's files
     cd paper && latexmk -pdf preprint.tex  # the PDF; by-products are git-ignored
 
 Python scripts run with `uv run`; the ones above need only the standard library. A script that needs a
@@ -153,11 +159,86 @@ A sibling result repository on the same pins already has the packages as clones.
 - Aim the negative control at the heart of the result: weaken the key hypothesis (a threshold d/2
   becoming d), not a triviality.
 - Put numerical sanity checks and any further controls in `scripts/checks/`, each with a line in its
-  README. Numerical checks are evidence, not proof, and the paper says so wherever it cites one.
+  README; so does every extra file in `scripts/`, such as a build helper CI needs. Numerical checks
+  are evidence, not proof, and the paper says so wherever it cites one.
 - Palomar's rules for every `.lean` file: it declares `module` after its header comment, as the
   template's files do, and has at most 10,000 lines. Its second checker, NanoDa, fails on one-line
   alias theorems (`theorem foo := bar` at a new instance) and on heavy definitional unfolding; prove
   such steps directly.
+
+## Writing the paper
+
+**One rule: the reader never holds more than one new thing at a time.**
+
+The proof is already correct when it reaches `paper/`. The paper's job is to make it easy:
+a reader should never be more than a page away from something they can check by hand.
+
+### Shape
+
+A well-paced 14-page paper spends its pages like this (2 blocks = 1 page). A quarter comes
+before the first proof, and it pays off: by then the reader knows what is proved, why it is
+hard, and what the simplest case looks like.
+
+    set the scene      ███████        3.5   a classical proof, examples, the question, its history
+    easy result        ██             1     a small case or counterexample, every number written out
+    main proof         █████████████  6.5   one lemma per idea, then the assembly
+    open questions     ██             1
+    credits, AI, refs  ███            1.5
+
+### Page one
+
+The theorem, the idea of its proof in one paragraph with a picture, and one example worked by hand.
+
+### Habits
+
+- **Numbers after every definition.** Hlawka's inequality fails in ℓ∞: x = (1,1,−1),
+  y = (1,−1,1), z = (−1,1,1) give 4 on the left and 6 on the right. Thirty seconds to check.
+- **A witness for every claim.** "1/2 cannot be improved": A = diag(0, d) and V = diag(d/2, 0)
+  give Q = 0, so ‖P − Q‖ = 1.
+- **The problem as a numbered Question**, with who posed it and the best result before ours.
+- **One new idea per lemma, introduced by why it comes next.** "The next lemma lifts this bound
+  from numbers to Hermitian matrices."
+- **Every computation shown.** If a step takes four lines, write four lines, not "one checks".
+- **Say why the punchline works.** "1/2 enters at one place: the drift speed v/(d − v) must
+  stay below 1."
+- **Say what the proof does not give.** "The bound never drops below 0.914: the subspaces are
+  less than a right angle apart, not necessarily close."
+- **Name the reader** and what they need: "graduate students who know the spectral theorem;
+  no Lean needed."
+- **A precise AI disclosure**: what the AI found, what the author checked, who is responsible.
+
+### Paper and Lean
+
+Each lemma's name in the paper is a Lean file name: Lemma "Speed limit" is proved in
+`lean/Proof/SpeedLimit.lean`, and `BLUEPRINT.md` lists every pair. A reader can check any
+paragraph against its Lean proof.
+
+Say once, near the start, where the formal statement lives (`lean/Challenge.lean` in the named
+repository) and what it covers. If the Lean proves less than the paper (matrices but not
+operators, say), name the part checked only on paper.
+
+### The paper's page
+
+`paper/README.md` is what a visitor to `paper/` sees. `uv run scripts/check_records.py --write-paper-readme` writes
+it from the paper's files: the title, the date on page one, the page count, the source's SHA-256, the sections and
+the files. Rerun it whenever the paper changes; the checker fails while the page and the files disagree.
+
+One part is written by hand: `## Highlights`, at most three bullets on what is special, such as the open problem,
+the angle the proof takes, or what it leaves open. Each says only what the paper says and names the section that
+says it ("Section 3", "the abstract", or an unnumbered section's title in double quotes), so a reader can check it
+in one step. Where the paper credits an idea to others, the bullet does too. No claims of novelty, priority or
+importance.
+
+### Done when
+
+- [ ] page one has the theorem, the idea, a picture and a hand-worked example
+- [ ] every definition has an example; every lemma has a why-next sentence
+- [ ] no "clearly" or "one checks" hides more than one line
+- [ ] a remark says what the proof does not give
+- [ ] every lemma names its Lean file, with `\lean{...}` as the last thing in its statement
+- [ ] a reader new to the paper has marked every step they had to reconstruct, and each mark is fixed
+- [ ] no author, address or email
+- [ ] `paper/README.md` rewritten with `--write-paper-readme`, and its Highlights written by hand
 
 ## Writing the records
 
@@ -177,6 +258,40 @@ each commit that touches the records.
 - Update the catalog-status sentence on the day the catalog's status changes.
 - Before pushing, read the README side by side with one other result repository's. The checker
   catches broken rules; only a side-by-side read catches a new kind of difference.
+
+## Writing the reviews
+
+`reviews/` holds the audits of the written proof. Its README opens with the template's two sentences, then
+indexes the audits.
+
+One file per audit, named `<yyyy-mm-dd>-ai-<kind>[-<n>].md` after what was checked, not the tool that
+ran it (`2026-12-13-ai-reader-test-1.md`). The kinds: `referee` (the written proof, line by line),
+`mathematics-check` (every derivation of the paper), `reader-test` (a fresh reader of the paper),
+`statement-review` (the Lean statement against the problem), `lean-review` (the Lean proof's structure)
+and `records-audit` (the public records). A human audit uses `human` in place of `ai`. Anything else an
+audit produced or read, such as parts, input lists or scripts, goes in a folder of the same name beside
+it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
+
+1. **Verdict**, in one line: correct, correct after fixes, or gap found.
+2. **What was read**: the file, its revision and its SHA-256. If that revision is not a commit of
+   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash. A cited
+   file that is someone else's is linked at a fixed commit instead; one that is lost, or must not be
+   published, says so with its reason. Both go in a `| SHA-256 | File | Where |` table under
+   `## Cited files kept elsewhere`, after the index's other sections.
+3. **Who**: the reviewer as the subject, by model or name ("GPT 6.1 Sol read…"), and whether they
+   took any part in writing the text they checked.
+4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
+5. **What was not checked**, said plainly.
+
+After the audits, list what changed in the paper since the last one, so that no audit is credited
+with text it never read. A record kept in `revisions/` beside the copies, such as the author's notes on
+what changed between readings or the list of files a reader was given, is listed under
+`## Records kept with the revisions`, one line each: `` - `revisions/<file>`: what it is ``.
+
+An example verdict line:
+
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> the remark in Section 3 not checked.
 
 ## Submitting to Palomar
 
@@ -211,9 +326,9 @@ changes a machinery file, it rewrites the manifest with
 3. `lean/Solution.lean` and `lean/Proof/`, how the proof is wired
 4. `comparator.json` and `scripts/check_boundary.py`, what "checked" means
 5. `scripts/negative_control.sh`, checking the checker
-6. `paper/README.md`, the writing guide
+6. `paper/README.md`, the paper's page; "Writing the paper" above, how we write
 7. `paper/preprint.tex` and `style.sty`, the paper itself
 8. `BLUEPRINT.md`, the map between the halves
 9. `formalization.yaml`, credit and metadata
 10. `.github/workflows/` and `lakefile.toml`, building it anywhere
-11. `reviews/README.md`, what an audit must say
+11. `reviews/README.md`, who checked the paper; "Writing the reviews" above, what an audit must say
