@@ -125,9 +125,8 @@ automation:
         draft and the question. The second re-derived five steps of the draft and tested its
         intermediate statements numerically, in high precision where they are delicate. The third
         wrote the Lean statement in a first block and, in two more, the matrix facts, the normal
-        form, the sign symmetry and Lemmas 2 to 4. GPT 6.1 Sol had earlier written
-        lean-schatten-norms, the author's unpublished Lean library from which lean/Proof/Support/
-        is adapted. Builds ran under a local guard with a time limit and a memory cap.
+        form, the sign symmetry and Lemmas 2 to 4. Builds ran under a local guard with a time
+        limit and a memory cap.
       prompting_notes: >-
         The first reviewer was asked for an adversarial line-by-line check and a separate assessment
         of scope, with no earlier verdict supplied. The second received the draft, the catalog page
@@ -146,9 +145,7 @@ automation:
         written proof was to be recorded and stopped for review, and none was found.
   notes: >-
     The Lean proof follows the reviewed paper; BLUEPRINT.md maps each step to its files and
-    declarations. The singular-value support files in lean/Proof/Support/ are adapted from
-    lean-schatten-norms, an earlier unpublished Lean library by the same author, formalized by
-    GPT 6.1 Sol. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1
+    declarations. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1
     Sol and Claude Opus 5.5 formalize it in Lean. The author directs the research, verification and
     exposition. The proof has not been examined in depth by human experts; the novelty of its
     ideas has not been established. No human expert has reviewed the proof.

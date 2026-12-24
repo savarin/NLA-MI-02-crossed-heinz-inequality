@@ -72,7 +72,7 @@ domination and summation by parts give every Ky Fan sum of `X`, and so (5).
 | Theorem 1, the norm inequality | `lean/Proof/Main.lean` | `Proof.main_theorem` | proved |
 | The statement | `lean/Challenge.lean`, restated in `lean/Solution.lean` | `Result.main_theorem` | proved |
 | Shared definitions | `lean/Proof/Defs.lean` | `weakMajorization`, `positivePartSum`, `singularValues`, `kyFan` | |
-| Singular values (supporting) | `lean/Proof/Support/` | adapted from `lean-schatten-norms`; see its README | proved |
+| Singular values (supporting) | `lean/Proof/Support/` | see its README | proved |
 
 The other files under `lean/Proof/` supply the facts these lemmas use: spectral functions as finite sums of
 projections (`SpectralIntegral`), the logarithm's resolvent integral and its derivative along the path `R_s`

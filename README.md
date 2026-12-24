@@ -58,8 +58,9 @@ Each check on record, with its revision and date; full records in [verification/
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
 | e33bb36 | v4.37.0-rc1 | 6,963 jobs, 43 s; peak 4.5 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 104 s; peak 3.6 GiB | baseline accepted; the right side halved rejected, 176 s | 2026-12-19 |
+| bfb8b9c | v4.37.0-rc1 | 6,963 jobs, 49 s; peak 4.1 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 103 s; peak 3.6 GiB | baseline accepted; the right side halved rejected, 144 s | 2026-12-24 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since e33bb36, so its runs
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since bfb8b9c, so its runs
 cover every later commit.
 
 ## Novelty and audience
@@ -74,6 +75,4 @@ The paper is for readers who know singular values, weak majorization, exterior p
 
 ## License
 
-Apache-2.0; see [LICENSE](LICENSE). `lean/Proof/Support/` adapts files of `lean-schatten-norms`, an unpublished Lean
-library by the same author, at commit `4b373cb`, also Apache-2.0; its notices are kept, and
-[its README](lean/Proof/Support/README.md) and `origin.json` record the source files and every change.
+Apache-2.0; see [LICENSE](LICENSE).
