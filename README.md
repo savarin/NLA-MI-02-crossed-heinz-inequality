@@ -12,7 +12,7 @@ semidefinite inputs and every 0 < t < 1.
 
 | Part | State |
 |---|---|
-| Paper | final, 7 pages (`paper/preprint.tex`, SHA-256 `37c54cfd…`). No human review. AI checks only; the last read `059646ea…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 7 pages (`paper/preprint.tex`, SHA-256 `b488f473…`). No human review. AI checks only; the last read `059646ea…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

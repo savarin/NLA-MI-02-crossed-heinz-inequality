@@ -87,6 +87,14 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Earlier result for the operator and Frobenius norms in every order, cited in the paper's Context; not used."
+  - title: "A proof of Bourin's crossed-Heinz conjecture"
+    authors: ["Yulong Tian", "Jinli Xu"]
+    type: "manuscript"
+    id: "arXiv:2611.35532"
+    location: "Theorem 1.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "A separate proof for positive semidefinite inputs and every 0 < t < 1, cited in the paper's Context; not used."
 
 status:
   scope: >-

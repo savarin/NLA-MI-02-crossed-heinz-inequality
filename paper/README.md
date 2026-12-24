@@ -2,7 +2,7 @@
 
 *A crossed power inequality for all unitarily invariant norms*
 
-A preprint dated 20 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 7 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 7 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -33,7 +33,7 @@ A preprint dated 20 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 7 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `37c54cfd…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `b488f473…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 

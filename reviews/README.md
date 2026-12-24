@@ -47,6 +47,9 @@ On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `pa
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 20 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
 
+On 24 December 2026 the abstract and the context gained one clause and one sentence citing Tian and Xu's separate
+proof (arXiv:2611.35532), and page one's date became 24 December 2026.
+
 ## Cited files kept elsewhere
 
 | SHA-256 | File | Where |
