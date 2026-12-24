@@ -5,7 +5,6 @@ Authors: Ezzeri Esa
 -/
 module
 
--- Adapted from local lean-schatten-norms; source pins and changes: origin.json.
 public import Proof.Support.SpectralOrder
 public import Proof.Support.SingularAdjoint
 public import Proof.Support.OperatorNorm

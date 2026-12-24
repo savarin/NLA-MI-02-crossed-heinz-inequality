@@ -5,7 +5,6 @@ Authors: Ezzeri Esa
 -/
 module
 
--- Adapted from local lean-schatten-norms; source pins and changes: origin.json.
 public import Proof.Support.Defs
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.Data.List.GetD

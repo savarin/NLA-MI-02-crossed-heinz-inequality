@@ -8,8 +8,6 @@ module
 
 public import Proof.Support.Defs
 
--- Adapted from local lean-schatten-norms; source pins and changes: origin.json.
-
 @[expose] public section
 namespace MI02.Support
 open scoped InnerProductSpace

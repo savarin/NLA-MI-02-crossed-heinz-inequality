@@ -5,7 +5,6 @@ Authors: Ezzeri Esa
 -/
 module
 
--- Adapted from local lean-schatten-norms; source pins and changes: origin.json.
 public import Mathlib.Analysis.Convex.Birkhoff
 public import Mathlib.Algebra.Order.Rearrangement
 
